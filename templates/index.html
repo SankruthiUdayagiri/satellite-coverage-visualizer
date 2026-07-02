@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SES - Satellite Coverage Visualizer</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="An interactive web application to visualize SES satellite coverage, measure latency, calculate signal strength, and monitor live satellite telemetry across the globe.">
+    <!-- FontAwesome for Control Panel Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet.js Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <div>
+                <h1>Satellite Coverage Visualizer</h1>
+                <div class="subtitle">Interactive Network Planning Tool</div>
+            </div>
+        </div>
+        
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="countrySearch" placeholder="Search country or city...">
+            <button class="search-btn" id="searchBtn">Locate</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- World Map Viewport -->
+        <section class="map-section">
+            <div id="map"></div>
+            <div class="map-overlay-coordinates" id="coordinatesDisplay">
+                LAT: --.---- | LON: --.----
+            </div>
+        </section>
+
+        <!-- Sidebar telemetry / specs control room panel -->
+        <aside class="sidebar">
+            
+            <!-- Welcome Instructions (Visible on page load) -->
+            <div class="glass-panel" id="welcomePanel">
+                <div class="welcome-msg">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <h3>Global Coverage Map</h3>
+                    <p>Click anywhere on the world map or search for a location to analyze active SES satellite coverage beams, estimate signal metrics, and review live network performance telemetry.</p>
+                </div>
+            </div>
+
+            <!-- Active Lookup Results (Hidden on start) -->
+            <div class="glass-panel" id="resultsPanel" style="display: none;">
+                <div class="panel-title">
+                    <i class="fa-solid fa-circle-nodes"></i> Link Analysis
+                </div>
+                
+                <div class="recommended-header">
+                    <div>
+                        <div class="satellite-name-title" id="recSatName">--</div>
+                        <div class="satellite-orbit-sub" id="recSatOrbit">-- Orbiting</div>
+                    </div>
+                    <span class="rec-tag">Recommended</span>
+                </div>
+
+                <div class="metric-group">
+                    <div class="metric-card">
+                        <span class="metric-label">Signal Quality</span>
+                        <span class="metric-value" id="valSignal">--</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Coverage Quality</span>
+                        <span class="metric-value" id="valCoverage">--</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Estimated Latency</span>
+                        <span class="metric-value" id="valLatency">--</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Estimated Speed</span>
+                        <span class="metric-value" id="valBandwidth">--</span>
+                    </div>
+                </div>
+                
+                <a href="#" id="viewSpecsLink" class="details-btn">
+                    <i class="fa-solid fa-circle-info"></i> View Satellite Specs
+                </a>
+            </div>
+
+            <!-- Live Telemetry Monitor (Hidden on start) -->
+            <div class="glass-panel" id="telemetryPanel" style="display: none;">
+                <div class="telemetry-header">
+                    <div class="panel-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                        <i class="fa-solid fa-chart-line"></i> Real-time Telemetry
+                    </div>
+                    <div class="telemetry-pulse" id="telemetryPulse"></div>
+                </div>
+
+                <div class="telemetry-grid">
+                    <div class="telemetry-card">
+                        <span class="metric-label">Status</span>
+                        <span class="telemetry-value-glow" id="telStatus" style="font-size: 0.85rem; word-break: break-word;">Online</span>
+                    </div>
+                    <div class="telemetry-card">
+                        <span class="metric-label">Bandwidth Utilized</span>
+                        <span class="telemetry-value-glow" id="telBandwidth">-- Mbps</span>
+                    </div>
+                    <div class="telemetry-card">
+                        <span class="metric-label">Temperature</span>
+                        <span class="telemetry-value-glow" id="telTemp">--°C</span>
+                    </div>
+                    <div class="telemetry-card">
+                        <span class="metric-label">Power Level</span>
+                        <span class="telemetry-value-glow" id="telPower">--%</span>
+                    </div>
+                </div>
+                
+                <div class="telemetry-card" style="margin-top: 0.75rem; width: 100%; align-items: center; justify-content: center; flex-direction: row; gap: 0.5rem;">
+                    <i class="fa-solid fa-users" style="color: var(--color-primary);"></i>
+                    <div>
+                        <span class="metric-label" style="display: block; font-size: 0.65rem;">Active Connected Terminals</span>
+                        <span class="telemetry-value-glow" id="telUsers" style="font-size: 1rem;">--</span>
+                    </div>
+                </div>
+                <div style="font-size: 0.65rem; color: var(--color-text-muted); text-align: center; margin-top: 0.5rem; letter-spacing: 0.5px;">
+                    TELEMETRY POLLING INTERVAL: 5s
+                </div>
+            </div>
+
+            <!-- Alternative Satellites in Range (Hidden on start) -->
+            <div class="glass-panel" id="alternativesPanel" style="display: none;">
+                <div class="panel-title">
+                    <i class="fa-solid fa-network-wired"></i> Alternative Coverage
+                </div>
+                <div class="alt-list" id="alternativesList">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- Local Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

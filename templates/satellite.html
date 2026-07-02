@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ satellite.name }} Specifications - Satellite Coverage Visualizer</title>
+    <!-- Meta description for SEO -->
+    <meta name="description" content="Technical details, frequency band, launcher, and mission specifications for SES satellite {{ satellite.name }}.">
+    <!-- FontAwesome for Control Panel Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <div>
+                <h1>Satellite Coverage Visualizer</h1>
+                <div class="subtitle">Interactive Network Planning Tool</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-page-container">
+        
+        <!-- Left Side: Visual Illustration Card -->
+        <section class="satellite-visual-card">
+            <div class="satellite-graphic-container">
+                <div class="satellite-orbit-line"></div>
+                <div class="satellite-graphic-earth"></div>
+                <img src="{{ url_for('static', filename='images/satellite.png') }}" alt="{{ satellite.name }} Illustration" class="satellite-image" style="
+                    width: 200px;
+                    height: 200px;
+                    object-fit: contain;
+                    border-radius: 12px;
+                    filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.5));
+                    z-index: 2;
+                    animation: float-pulse 4s infinite ease-in-out;
+                ">
+            </div>
+            
+            <div style="text-align: center;">
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.8rem; margin-bottom: 0.5rem; letter-spacing: 1px;">
+                    {{ satellite.name }}
+                </h2>
+                <span class="rec-tag" style="background: rgba(16, 185, 129, 0.15); border-color: var(--color-excellent); color: var(--color-excellent);">
+                    {{ satellite.status }}
+                </span>
+            </div>
+        </section>
+
+        <!-- Right Side: Specs and Descriptions -->
+        <section class="satellite-info-panel">
+            <a href="/" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Global Map
+            </a>
+
+            <div class="glass-panel">
+                <div class="panel-title">
+                    <i class="fa-solid fa-book-open"></i> Mission Profile
+                </div>
+                <p class="spec-description">
+                    {{ satellite.description }}
+                </p>
+            </div>
+
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <div class="spec-label">Orbit Classification</div>
+                    <div class="spec-val">{{ satellite.orbit }}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Orbital Altitude</div>
+                    <div class="spec-val">{{ satellite.orbit_altitude }}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Frequency Band</div>
+                    <div class="spec-val">{{ satellite.frequency_band }}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Peak Data Rate</div>
+                    <div class="spec-val">{{ satellite.max_speed }}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Coverage Region</div>
+                    <div class="spec-val" style="font-size: 1.1rem; line-height: 1.2;">{{ satellite.coverage_region }}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Launch Details</div>
+                    <div class="spec-val" style="font-size: 1.1rem; line-height: 1.2;">{{ satellite.launch_year }} ({{ satellite.launcher }})</div>
+                </div>
+                <div class="spec-item" style="grid-column: span 2;">
+                    <div class="spec-label">Launch Mass</div>
+                    <div class="spec-val">{{ satellite.mass }}</div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+</body>
+</html>

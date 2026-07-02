@@ -1,0 +1,670 @@
+/* 
+   Satellite Coverage Visualizer - Stylesheet
+   Space Control Room Aesthetic
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap');
+
+:root {
+    --bg-dark: #070a13;
+    --bg-card: rgba(15, 23, 42, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(6, 182, 212, 0.2);
+    
+    --color-primary: #06b6d4;     /* Cyan */
+    --color-secondary: #8b5cf6;   /* Purple */
+    --color-text-main: #f8fafc;
+    --color-text-muted: #94a3b8;
+    
+    --color-excellent: #10b981;   /* Green */
+    --color-average: #f59e0b;     /* Amber */
+    --color-weak: #ef4444;        /* Red */
+    
+    --shadow-neon: 0 0 15px rgba(6, 182, 212, 0.4);
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(at 10% 20%, rgba(8, 145, 178, 0.15) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(124, 58, 237, 0.15) 0px, transparent 50%);
+    color: var(--color-text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(6, 182, 212, 0.3);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.6);
+}
+
+header {
+    background: rgba(7, 10, 19, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+    animation: pulse-orbit 4s infinite linear;
+}
+
+.logo-icon::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    animation: satellite-spin 2s infinite linear;
+}
+
+@keyframes satellite-spin {
+    from { transform: rotate(0deg) translateX(10px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(10px) rotate(-360deg); }
+}
+
+@keyframes pulse-orbit {
+    0%, 100% { box-shadow: 0 0 10px rgba(6, 182, 212, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.6); }
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(to right, #ffffff, #a5f3fc, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-box input {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 0.5rem 1rem 0.5rem 2.5rem;
+    color: #fff;
+    font-size: 0.9rem;
+    width: 250px;
+    transition: all var(--transition-speed);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+    width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    color: var(--color-text-muted);
+}
+
+.search-btn {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border: none;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    height: calc(100vh - 65px);
+    overflow: hidden;
+}
+
+/* Map Section */
+.map-section {
+    position: relative;
+    height: 100%;
+    border-right: 1px solid var(--border-glass);
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    background-color: #0b0f19 !important;
+}
+
+.map-overlay-coordinates {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    box-shadow: var(--shadow-neon);
+}
+
+/* Sidebar Section */
+.sidebar {
+    background: rgba(10, 15, 30, 0.8);
+    backdrop-filter: blur(16px);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    height: 100%;
+    border-left: 1px solid var(--border-glass);
+}
+
+.glass-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    flex-shrink: 0;
+}
+
+.glass-panel:hover {
+    border-color: rgba(6, 182, 212, 0.25);
+}
+
+.panel-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.4rem;
+}
+
+.panel-title i {
+    color: var(--color-primary);
+}
+
+/* Welcome Overlay */
+.welcome-msg {
+    text-align: center;
+    padding: 1.5rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.welcome-msg i {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    animation: float-pulse 3s infinite ease-in-out;
+}
+
+@keyframes float-pulse {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-8px) scale(1.05); opacity: 1; }
+}
+
+.welcome-msg h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+}
+
+.welcome-msg p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+}
+
+/* Lookup Results */
+.metric-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.metric-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.metric-label {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.metric-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.metric-value.excellent { color: var(--color-excellent); text-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
+.metric-value.average { color: var(--color-average); text-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+.metric-value.weak { color: var(--color-weak); text-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
+
+.recommended-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.rec-tag {
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.satellite-name-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.satellite-orbit-sub {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.details-btn:hover {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(139, 92, 246, 0.4));
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+/* Alternatives Panel */
+.alt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.alt-item {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.alt-item:hover {
+    border-color: var(--color-primary);
+    background: rgba(15, 23, 42, 0.7);
+}
+
+.alt-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.alt-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.alt-meta {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.alt-metrics {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.alt-signal {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.alt-latency {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* Live Telemetry Panel */
+.telemetry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.telemetry-pulse {
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-excellent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-excellent);
+    animation: status-pulse 2s infinite;
+}
+
+.telemetry-pulse.warning {
+    background-color: var(--color-average);
+    box-shadow: 0 0 10px var(--color-average);
+}
+
+@keyframes status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+}
+
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.telemetry-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.telemetry-value-glow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.3);
+    transition: all 0.5s ease-out;
+}
+
+/* Leaflet Customizations */
+.leaflet-popup-content-wrapper {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--color-text-main) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--shadow-neon) !important;
+}
+
+.leaflet-popup-tip {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid var(--border-glass) !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    color: var(--color-text-muted) !important;
+}
+
+/* Satellite detail page specific styles */
+.detail-page-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+}
+
+.satellite-visual-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    position: relative;
+    min-height: 400px;
+}
+
+.satellite-graphic-container {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.satellite-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 12px;
+    filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.4));
+    z-index: 2;
+}
+
+.satellite-graphic-earth {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #0e7490 0%, #083344 100%);
+    border-radius: 50%;
+    bottom: 20px;
+    left: 20px;
+    box-shadow: 0 0 20px rgba(14, 116, 144, 0.5);
+    z-index: 1;
+}
+
+.satellite-orbit-line {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px dashed rgba(6, 182, 212, 0.3);
+    border-radius: 50%;
+    transform: rotateX(70deg) rotateY(-15deg);
+    animation: spin 20s infinite linear;
+}
+
+@keyframes spin {
+    from { transform: rotateX(70deg) rotateY(-15deg) rotate(0deg); }
+    to { transform: rotateX(70deg) rotateY(-15deg) rotate(360deg); }
+}
+
+.satellite-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.spec-item {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.spec-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.spec-val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.spec-description {
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    transition: color var(--transition-speed);
+}
+
+.back-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* Responsive details */
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+    }
+    
+    .map-section {
+        height: 500px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-glass);
+    }
+    
+    .sidebar {
+        height: auto;
+        overflow-y: visible;
+    }
+    
+    .detail-page-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
